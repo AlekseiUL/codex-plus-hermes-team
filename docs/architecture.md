@@ -11,10 +11,10 @@ MCP client
       -> profile-local memory, tools, skills, and project context
 ```
 
-The bridge has three layers:
+The bridge has four layers.
 
 1. MCP tools: stable interface used by coding assistants.
-2. Hermes provider: command runner, profile discovery, one-shot questions, Kanban calls.
+2. Hermes provider: command runner, profile discovery, bounded consultations, Kanban calls.
 3. Team registry and routing: profile metadata, roles, capabilities, confidence, and panel selection.
 4. Structured synthesis: role discovery maps, panel buckets, and Kanban result collection.
 
@@ -28,7 +28,16 @@ hermes_team_ask_panel
 hermes_team_discover_roles
 ```
 
-Fast mode uses Hermes one-shot calls. It is best for specialist advice, research direction, plan critique, review, and decision support.
+The provider resolves an enabled profile from configuration or discovery. The health check, profile lookup and direct consultation all clear inherited worker, profile and approval settings. Run the bridge under the intended account and check the reported profile list before using it.
+
+| Request | Invocation | Completion check |
+| --- | --- | --- |
+| Advice with `hermes.sdkPython` | Hermes Python SDK, one model turn | Nonempty text and a verified empty model tool list |
+| Advice without SDK configuration | Existing CLI `--oneshot` | Successful exit and nonempty text |
+| Read or search | `chat -Q --max-turns 16 --source tool -q` | Successful exit and nonempty text |
+| Other direct policies | Same chat command with up to 4 turns | Successful exit and nonempty text |
+
+Every panel member has a separate consultation budget. The cap per direct call is 600 seconds. SDK advice defaults to 300 seconds or a shorter configured timeout. A shorter client deadline also applies. A failed consultation has no automatic retry. A session ID, when available, lets the operator check the local turn log without returning a partial answer to the client.
 
 Durable mode:
 

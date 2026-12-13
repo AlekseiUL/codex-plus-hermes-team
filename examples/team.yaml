@@ -2,8 +2,11 @@
 
 hermes:
   command: hermes
+  # Optional verified advice. Set both paths to the same trusted Hermes installation.
+  # Replace the command above with /opt/hermes/.hermes/bin/hermes and uncomment:
+  # sdkPython: /opt/hermes/.venv/bin/python
   profileFlag: "--profile"
-  defaultCwd: /path/to/your/project-or-team-root
+  # defaultCwd: /absolute/path/to/your/project
   timeoutMs: 600000
   defaultToolsets: []
 

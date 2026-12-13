@@ -4,7 +4,7 @@ import { HermesCliProvider } from '../src/providers/hermes-cli.js';
 import { runCommand } from '../src/command.js';
 vi.mock('../src/command.js', () => ({ runCommand: vi.fn() }));
 const run = vi.mocked(runCommand);
-const config = () => BridgeConfigSchema.parse({ hermes: { command: 'synthetic-hermes', defaultCwd: '/synthetic', timeoutMs: 500 }, kanban: { enabled: true, board: 'synthetic', dispatcherProfile: 'dispatcher' } });
+const config = () => BridgeConfigSchema.parse({ hermes: { command: 'synthetic-hermes', defaultCwd: '/synthetic', timeoutMs: 500 }, agents: [{ profile: 'fixture' }], kanban: { enabled: true, board: 'synthetic', dispatcherProfile: 'dispatcher' } });
 afterEach(() => vi.resetAllMocks());
 
 describe('Hermes provider invocation contract (mock, never live)', () => {

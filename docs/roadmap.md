@@ -8,7 +8,7 @@
 - Role/capability routing.
 - Basic Russian/English routing aliases.
 - Route confidence, `why`, and selected score details.
-- One-shot specialist calls.
+- Bounded specialist consultations and optional verified advice through the Hermes Python SDK.
 - Role discovery via `hermes_team_discover_roles`.
 - Panel calls with structured synthesis buckets.
 - Optional Hermes Kanban task creation, status reading, and result collection.
