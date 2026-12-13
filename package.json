@@ -1,6 +1,6 @@
 {
   "name": "codex-plus-hermes-team",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local MCP bridge that gives Codex a specialist Hermes Agent team.",
   "type": "module",
   "bin": {
@@ -8,10 +8,12 @@
   },
   "files": [
     "dist",
+    "adapters/hermes_advice.py",
     "examples",
     "skills",
     "docs",
     "README.md",
+    "README.ru.md",
     "LICENSE",
     "NOTICE.md",
     "SECURITY.md"

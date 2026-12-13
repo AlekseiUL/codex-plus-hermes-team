@@ -28,7 +28,7 @@ if (cliCommand && cliCommand !== "serve") {
 
 const server = new McpServer({
   name: "codex-plus-hermes-team",
-  version: "0.1.0"
+  version: "0.1.1"
 });
 
 server.tool("hermes_team_health", {}, async () => {

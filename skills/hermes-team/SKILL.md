@@ -22,7 +22,9 @@ Do not use the team for tiny edits, obvious local commands, or questions you can
 
 ## Side-Effect Policy
 
-Default to `advice_only`.
+Default to `advice_only`. Verify the actual response has `zeroToolsVerified: true` before claiming the model had no tools. CLI-only advice relies on the prompt. An SDK error does not grant permission to switch to a stronger policy.
+
+For linked sources, request `read_only` and identify the authorized files. The active bridge reports `readOnlyMaxTurns: 16` in `hermes_team_health`. An incomplete call may have consumed quota or performed an action. Check the outcome before repeating any work.
 
 Use stronger permissions only when the user explicitly asks for the action:
 

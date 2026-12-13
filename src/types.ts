@@ -28,6 +28,7 @@ export const BridgeConfigSchema = z.object({
   hermes: z
     .object({
       command: z.string().default("hermes"),
+      sdkPython: z.string().min(1).optional(),
       profileFlag: z.string().default("--profile"),
       defaultCwd: z.string().optional(),
       timeoutMs: z.number().int().positive().default(600_000),
@@ -103,6 +104,7 @@ export type AskAgentInput = {
 export type AskAgentResult = {
   profile: string;
   text: string;
+  zeroToolsVerified?: boolean | undefined;
   sideEffectPolicy?: SideEffectPolicy | undefined;
   stderr?: string | undefined;
 };

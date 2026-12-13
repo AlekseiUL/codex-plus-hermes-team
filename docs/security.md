@@ -36,7 +36,9 @@ Policies:
 - `external_side_effects_need_approval`: prepare external actions, then ask for approval.
 - `external_side_effects_allowed`: external actions only when explicitly requested.
 
-This is a guardrail, not a sandbox.
+A policy in a prompt expresses the requested behavior. Operating-system permissions and the profile configuration determine what the process can actually access. The CLI advice path relies on the prompt. With a configured `hermes.sdkPython`, the adapter verifies empty model tool lists before and after the request and rejects incomplete results. SDK failures never trigger a CLI retry. Native runtime initialization, hooks, model requests and local bookkeeping may still occur.
+
+Use trusted absolute paths for the interpreter and its Hermes installation. Direct consultations, discovery and health checks clear inherited `HERMES_HOME`, profile selectors, approval flags and `HERMES_KANBAN_*` worker settings. If you use a custom home, verify profile resolution under the account running the bridge before sending sensitive material. Discovery includes local profiles by default. Turn discovery off and list allowed profiles explicitly to limit direct consultations.
 
 For sensitive teams, create profile-specific rules that block posting, purchases, destructive commands, or external messages without explicit human approval.
 
