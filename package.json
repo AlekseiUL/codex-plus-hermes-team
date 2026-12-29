@@ -48,7 +48,7 @@
   },
   "homepage": "https://github.com/AlekseiUL/codex-plus-hermes-team#readme",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "yaml": "^2.9.0",
     "zod": "^4.4.3"
   },
